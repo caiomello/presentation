@@ -58,7 +58,7 @@ public struct ImageViewer: View {
                     }
                 }
 
-                ToolbarItem {
+                ToolbarItem(placement: .cancellationAction) {
                     Button(role: .close) {
                         dismiss()
                     }

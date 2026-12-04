@@ -25,7 +25,7 @@ public struct ManagedSheet<Route: NavigationRouteProtocol, Content: View>: View 
         ManagedNavigationStack(path: $path) {
             content
                 .toolbar {
-                    ToolbarItem {
+                    ToolbarItem(placement: .cancellationAction) {
                         Button(role: .close) {
                             dismiss()
                         }
