@@ -28,12 +28,20 @@ public struct ManagedNavigationStack<Route: NavigationRouteProtocol, Content: Vi
                 .navigationDestination(for: Route.self) {
                     $0.screen
                         .scrollContentBackground(.hidden)
+                        #if os(iOS)
+                        .containerBackground(Route.backgroundColor, for: .navigation)
+                        #else
                         .background(Route.backgroundColor.ignoresSafeArea())
+                        #endif
                         .tint(Route.tintColor)
                         .environment(Route.pathKey, path)
                 }
                 .scrollContentBackground(.hidden)
+                #if os(iOS)
+                .containerBackground(Route.backgroundColor, for: .navigation)
+                #else
                 .background(Route.backgroundColor.ignoresSafeArea())
+                #endif
                 .tint(Route.tintColor)
                 .environment(Route.pathKey, path)
         }
